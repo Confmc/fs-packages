@@ -1234,3 +1234,22 @@ DeleteClientAction stays as it is.
 - Nothing in: there is nothing to build until something merges. Slice 6 waits on controls being on main; Amendment 2
   waits on the reviewer's 11-02 answers.
 - On the home box: `git fetch fork` first; this section lives on `fork/experiment/ui-form-control`.
+
+## 2026-11-16 (Monday, work box)
+
+**Upstream:** the reviewer merged two ui-inputs fixes over the weekend: #364 (0.17.3, EZ-0124) and #365 (0.17.4,
+EZ-0129). A bound `:value` on a native input also writes the `value` attribute (Vue 3.5 runtime-dom patches the attr
+for `value`), so the text showed in the page source; a `v-value-property` directive now sets the property only and
+skips a no-op write (a lone `-` in a number field). Neither PR touched ui-form.
+
+**Ported into ui-form today:** only NumberInput and TimeInput bound `:value`; every other text control keeps `v-model`
+on the native element, which sets the property only. Fixed in the PRs themselves (unpublished package, so no patch):
+#335 @d37fd26, #341 @03b1c1a, each adding the same `src/internal/value-property.ts` (identical, so the second merge is a
+clean add/add). CI green; Stryker 100 on the directive. The pushes dismissed both approvals; a short note on each PR
+says what changed; Marcel re-requested review.
+
+**Now waiting on the reviewer:** re-review of #335 #341 #343 #344 #353; merging the 9 still approved (#332 #333 #336
+#337 #338 #339 #340 #342 #355).
+
+**Select patch renumbered:** ui-inputs 0.17.3 is taken, so `ui-inputs/select-fixes` releases as **0.17.5**. A test
+merge onto main conflicts only in ui-inputs `package.json`, `CHANGELOG.md` and the lockfile. Still opens after #353.
