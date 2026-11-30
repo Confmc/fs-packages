@@ -45,14 +45,6 @@ afterEach(() => {
 });
 
 describe('useForm', () => {
-    it('keeps a key as it is without a draft', async () => {
-        const form = inSetup(() => useForm());
-
-        await form.handleSubmit(refusedWith({learningGoals1Title: ['Required']}));
-
-        expect(form.errors.value).toEqual({learningGoals1Title: 'Required'});
-    });
-
     it('hands out the validation bag, take, clearErrors, handleSubmit and submitting from one call', () => {
         const form = inSetup(() => useForm());
 
@@ -217,45 +209,6 @@ describe('useForm with a draft', () => {
         expect(form.errors.value).toEqual({'learningGoals.0.title': 'Required'});
         expect(form.unmapped.value).toEqual(['token']);
         expect(draft.value).toEqual({firstName: 'Ann', learningGoals: [{title: 'Lezen'}]});
-    });
-
-    // A response middleware that deep-camel-cases the body flattens `learning_goals.1.title` to
-    // `learningGoals1Title`: the key still lands on the row's field.
-    it('lands a key a transform flattened on the draft path it names', async () => {
-        const draft = ref<Draft>({firstName: null, learningGoals: [{title: 'Lezen'}, {title: null}]});
-        const form = inSetup(() => useForm({draft}));
-
-        await form.handleSubmit(refusedWith({learningGoals1Title: ['Required'], firstName: ['Required']}));
-
-        expect(form.errors.value).toEqual({'learningGoals.1.title': 'Required', firstName: 'Required'});
-        expect(form.field('learningGoals.1.title').invalid).toBe(true);
-        expect(form.field('learningGoals.0.title').invalid).toBe(false);
-    });
-
-    it('matches after the keyMapper, and the fields list by the matched path', async () => {
-        const draft = ref<Draft>({firstName: null, learningGoals: [{title: null}]});
-        const form = inSetup(() =>
-            useForm({
-                draft,
-                keyMapper: (key) => key.replace('goal_', 'learning_goals.'),
-                fields: ['learningGoals.0.title'],
-            }),
-        );
-
-        await form.handleSubmit(refusedWith({'goal_0.title': ['Required'], token: ['Expired']}));
-
-        expect(form.errors.value).toEqual({'learningGoals.0.title': 'Required'});
-        expect(form.unmapped.value).toEqual(['token']);
-    });
-
-    it('reads the draft as it is when the 422 arrives', async () => {
-        const draft = ref<Draft>({firstName: null, learningGoals: []});
-        const form = inSetup(() => useForm({draft}));
-        draft.value.learningGoals.push({title: null});
-
-        await form.handleSubmit(refusedWith({learningGoals0Title: ['Required']}));
-
-        expect(form.errors.value).toEqual({'learningGoals.0.title': 'Required'});
     });
 });
 

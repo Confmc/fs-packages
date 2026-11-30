@@ -68,33 +68,3 @@ export type PathsFor<T, Reads, Writes> = {
 
 /** The paths of `T` whose value is exactly `V`: a control that reads and writes `V`. */
 export type PathsOf<T, V> = PathsFor<T, V, V>;
-
-// Letters and digits only, lower-cased: `learning_goals.1.title`, `learningGoals.1.title` and the flattened
-// `learningGoals1Title` all read `learninggoals1title`.
-const fold = (key: string): string => key.replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
-
-// An object has fields unless `Whole` names it (a function is no object here, so it never descends).
-const hasFields = (value: unknown): value is object =>
-    typeof value === 'object' && value !== null && ![Date, Blob, Map, Set].some((whole) => value instanceof whole);
-
-// Every dotted path into `target`, as deep as `Path` types it.
-const pathsOf = (target: unknown, prefix = '', depth = 7): string[] =>
-    hasFields(target) && depth > 0
-        ? Object.keys(target).flatMap((key) => {
-              const path = prefix + key;
-              return [path, ...pathsOf((target as Indexable)[key], `${path}.`, depth - 1)];
-          })
-        : [];
-
-/**
- * The draft path a 422 key names: the one path whose letters and digits are the same, ignoring case. A
- * transform on the way may change case and drop the dots, as a deep camel-case of the body turns
- * `learning_goals.1.title` into `learningGoals1Title`. A key that matches no path, or more than one, is
- * returned as it is.
- */
-export const matchPath = (target: unknown, key: string): string => {
-    // A key that is a path matches itself, so it comes back as it is unless another path folds the same.
-    const folded = fold(key);
-    const matches = pathsOf(target).filter((path) => fold(path) === folded);
-    return matches.length === 1 ? (matches[0] as string) : key;
-};
