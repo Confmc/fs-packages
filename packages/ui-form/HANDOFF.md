@@ -1253,3 +1253,34 @@ says what changed; Marcel re-requested review.
 
 **Select patch renumbered:** ui-inputs 0.17.3 is taken, so `ui-inputs/select-fixes` releases as **0.17.5**. A test
 merge onto main conflicts only in ui-inputs `package.json`, `CHANGELOG.md` and the lockfile. Still opens after #353.
+
+## 2026-11-30 (Monday, work box): back after two weeks
+
+**Upstream:** nothing moved since 11-16 (#370). No reviews, no merges; Dependabot PRs pile up unmerged too, so the
+reviewer is off fs-packages, not skipping ours. All 14 PRs still merge cleanly with main `705999e`. The reviewer asked
+for a summary of where we are (draft below, not sent yet).
+
+**Test bed: kept current, on the collector.** The test bed is not frozen any more: it tests against as current a
+development as possible. It runs on emmie's `error-keys-raw` collector refreshed with development (phase 1 kept:
+development's new requests onto the domain texts, the three sweeps of SLICES.md), the ui-form layer on top, pinned to
+landing.12.2. Read emmie `docs/plans/fs-packages-ui-form/PLAN.md` + `SLICES.md` before any scope call on it.
+
+**What went wrong today, and the fix.** A merge of development into the test bed with development winning the whole
+error-keys layer (local `d089fc73ba` in emmie-2, reference only) dropped phase 1, so 422 row keys arrived flattened
+(`learningGoals1Title`) and missed the form chain. A fold for that (`ui-form/n-form-key-match`, landing.12.1) was built,
+then dropped: PLAN.md keeps the dots in the key (phase 1, `helpers/error-keys.ts`) and lands it before the migration,
+so the package reads dotted paths and needs no fold. `n-form-key-match` goes in no PR and landing.12.1 is not used;
+removing the branch from the fork is Marcel's step (Claude's hook blocks remote deletions).
+
+**landing.12.2:** `fork/experiment/ui-form-landing-12-keys` @d9748aa = landing.12 + the value-property fixes
+(#335 / #341 heads), fold reverted. 587 tests, 100% coverage. tgz in `.experiment-packs/`.
+
+**Scout of development (paper, 51 new ui-inputs users since 10-29):** all use only FormField/FormLabel/FormError plus
+controls that are ported or wait on #353. Emmie-side, not package: TypedTimeInput (EMMIE-3036), DatePickerField's
+`isDateDisabled` and hint line, DrawerFormField's `optional`/focusGroup/wired aside, per-app ui-form CSS for the
+controle and introduction apps. Placeholder-required is friction (many fields pass none): still the open question.
+
+**Summary for the reviewer (Mattermost, Marcel sends):** #353 first (unblocks five selects + the 0.17.5 select patch;
+ask for the `Agent Review Requested` label), merge the 9 approved, re-review #343/#344 (answered) and #335/#341 (lost
+approval to the value-property fix, the same leak as EZ-0124/0129), plus the three 11-02 questions (app defaults,
+Amendment 2, placeholder).
