@@ -1278,9 +1278,13 @@ removing the branch from the fork is Marcel's step (Claude's hook blocks remote 
 **Scout of development (paper, 51 new ui-inputs users since 10-29):** all use only FormField/FormLabel/FormError plus
 controls that are ported or wait on #353. Emmie-side, not package: TypedTimeInput (EMMIE-3036), DatePickerField's
 `isDateDisabled` and hint line, DrawerFormField's `optional`/focusGroup/wired aside, per-app ui-form CSS for the
-controle and introduction apps. Placeholder-required is friction (many fields pass none): still the open question.
+controle and introduction apps. Placeholder stays required (settled, see "Rules settled in this round"): an emmie field without one gets copy at its conversion.
 
 **Summary for the reviewer (Mattermost, Marcel sends):** #353 first (unblocks five selects + the 0.17.5 select patch;
 ask for the `Agent Review Requested` label), merge the 9 approved, re-review #343/#344 (answered) and #335/#341 (lost
 approval to the value-property fix, the same leak as EZ-0124/0129), plus the three 11-02 questions (app defaults,
 Amendment 2, placeholder).
+
+**Settled, not questions for the reviewer:** `placeholder` is required on text-like controls (the 2026-10-23 rule;
+notes after it that reopened it were wrong). App defaults through `createUiForm` are shown in slice 6's PR, not asked
+up front. The one open question for the reviewer is whether he wants Amendment 2.

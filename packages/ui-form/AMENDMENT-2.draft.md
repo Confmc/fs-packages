@@ -1,9 +1,7 @@
 # ADR-0043 Amendment 2 (draft): the rules every ui-form control follows
 
-Status: **draft, not sent.** Waiting on the reviewer's answers (sent on Mattermost 2026-11-02) to: app-wide defaults
-through `createUiForm` (§ 6), whether he wants this amendment at all, and the placeholder question (§ 1, asked
-separately). Points marked **[pending]** change with those answers; rewrite them before sending, never send them
-marked pending. Shaped like Amendment 1. Form and kit rules (`field()`, the frame slot's `field`/`model`, client
+Status: **draft, not sent.** Waiting on whether the reviewer wants this amendment at all. § 6 (app defaults through
+`createUiForm`) is marked **[pending]** until slice 6 shows its shape in a PR; never send it marked pending. Shaped like Amendment 1. Form and kit rules (`field()`, the frame slot's `field`/`model`, client
 refusals, bound controls) are deliberately left out: they are on fork branches only and get confirmed on landing.10
 first; a later amendment carries them.
 
@@ -25,9 +23,8 @@ choice. A paper review of nine emmie templates checked them against a real consu
 1. **A control's surface.** `id` is required. `class` and `style` land on the control's root, every other attribute
    on the inner control. String controls emit `''` on clear (the backend's empty-string-to-null middleware maps it
    back); `NumberInput` and `TimeInput` emit `null`; `Checkbox` and `Switch` model a plain `boolean`.
-   **[pending]** `placeholder` is optional; an app that wants every field to carry one enforces that itself. (The
-   review comment on #328 was "mag wel required"; emmie works around the required prop with `placeholder=""` 34 times
-   in 16 files. If the answer is "required", this sentence says so instead.)
+   `placeholder` is required on every text-like control (TextInput, NumberInput, Textarea); a date or time input
+   has none.
 
 2. **Clear buttons.** A clear button shows when a `clearLabel` resolves, from the call site or from the app's defaults
    (§ 6); it is also the button's accessible name, so there is no built-in English one. An empty `clearLabel` says the
