@@ -216,6 +216,11 @@ reordered, a refused row's message would sit on another row, so the code that ch
 said about it: `withdraw('goals')` drops `goals` and every `goals.*` message. Appending needs nothing. The bound
 controls write the draft by index, so sort the draft's list itself, not a copy of it.
 
+**One draft, written in place.** The bound controls write into the draft object at their paths. Code that shares
+the draft must do the same: a child that keeps its own copy of the whole model and assigns it back (`draft.value =
+copy`) puts back the copy's old values for every field it does not own, so what the user typed elsewhere reverts. Give
+such a child the draft and let it write its own fields, or bind them by path too.
+
 **A form over loaded data.** The draft exists when `useForm` runs; there is no form over data still loading. Load
 the record first, then render the form component with `v-if`, passing the record as a prop; the component builds
 its draft from it and calls `useForm` in its `setup()`:
