@@ -1288,3 +1288,13 @@ Amendment 2, placeholder).
 **Settled, not questions for the reviewer:** `placeholder` is required on text-like controls (the 2026-10-23 rule;
 notes after it that reopened it were wrong). App defaults through `createUiForm` are shown in slice 6's PR, not asked
 up front. The one open question for the reviewer is whether he wants Amendment 2.
+
+**Amendment 2 reviewed (2026-11-30)** by an independent agent against the PR heads, fixes applied to
+`AMENDMENT-2.draft.md`: Amendment-1 shape (status, point/state table, what/mechanism/scope enforcement); § 2 says a
+clear button shows only when `clearLabel` is given; the token-scope rule is pending (code only on `n-token-scope`);
+§ 7 cites Amendment 1 § 6 for the date picker; fs-form's interim is marked as extending Amendment 1 § 5; branch names
+and emmie counts removed. It is proposed through the Amendment 1 route, not asked about. Found in code, for slice 6:
+`clear-label=""` today renders a clear button with an empty accessible name (`clearLabel !== undefined` in TimeInput,
+SearchInput, SingleSelect; confirmed by a test on #342's head). § 6's opt-out must make `""` render no button. Also:
+#344 and #353 conflict with each other in `types.ts` (add/add, option type) and `index.ts`; whichever merges second
+merges main in and takes #344's option type.
