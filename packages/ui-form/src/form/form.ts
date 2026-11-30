@@ -16,7 +16,7 @@ import type {
 import {createFormError, createFormLabel, fieldId, messageId} from './field';
 import {useFormSubmit} from './form-submit';
 import {createBoundControls} from './kit';
-import {readPath, writePath} from './path';
+import {matchPath, readPath, writePath} from './path';
 import {scrollToFirstError} from './scroll-to-first-error';
 import {useValidationErrors} from './validation-errors';
 
@@ -46,7 +46,12 @@ const useFormBody = <T extends string = string>(
     options: UseFormOptions<T> & {draft?: Ref<object>} = {},
 ): UseForm<T> => {
     const {keyMapper, fields, scrollToError = true, idPrefix, draft} = options;
-    const validation = useValidationErrors<T>({keyMapper, fields});
+    // With a draft, each key lands on the draft path it names, even after a transform flattened it.
+    const toField = (key: string): string => (keyMapper ? keyMapper(key) : key);
+    const validation = useValidationErrors<T>({
+        keyMapper: draft ? (key) => matchPath(draft.value, toField(key)) : keyMapper,
+        fields,
+    });
     const submit = useFormSubmit(validation);
 
     const client = ref({}) as Ref<ValidationErrors<T>>;
