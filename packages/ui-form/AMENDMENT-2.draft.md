@@ -8,7 +8,7 @@ they are on fork branches only, and a later amendment carries them.
 
 # ADR-0043 Amendment 2 (draft): the rules every ui-form control follows
 
-**Status.** Proposed by the package author. Integrated under ADR-0015 § Amendment Protocol, as Amendment 1 was. It
+**Status.** Proposed by the package author, to be integrated under ADR-0015 § Amendment Protocol, as Amendment 1 was. It
 records rules that are already in the controls' open PRs, so each reads as a package rule rather than one PR's choice.
 
 | Point | State |
