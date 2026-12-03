@@ -1298,3 +1298,12 @@ and emmie counts removed. It is proposed through the Amendment 1 route, not aske
 SearchInput, SingleSelect; confirmed by a test on #342's head). § 6's opt-out must make `""` render no button. Also:
 #344 and #353 conflict with each other in `types.ts` (add/add, option type) and `index.ts`; whichever merges second
 merges main in and takes #344's option type.
+
+## 2026-12-03: claim mark for the central 422 toast (from emmie EMMIE-0567)
+
+emmie wants no central "problem with the data" toast when a form showed the field errors, and a toast when the 422
+named no field of the form or no form took it. A response-error middleware runs inside the interceptor, before the
+action's promise rejects, so it decides before any form sees the 422. Form-chain addition (not built): `take()` marks
+the error it claimed (WeakSet, `isClaimed(error)`, plus whether that refusal was unnamed); the app's toast defers its
+422 decision until after the rejection propagated and toasts only for an unclaimed or unnamed refusal. The mark is the
+package's (only `take()` knows it); the toast policy stays the app's (ADR-0048: shared predicate, local policy).
